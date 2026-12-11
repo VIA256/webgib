@@ -1,0 +1,10 @@
+wrk/*.o
+wrk/*.obj
+
+webgib
+webgib.exe
+
+yeb
+yeb.exe
+yeb.old
+yeb.exe.old
