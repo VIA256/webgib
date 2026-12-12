@@ -7,7 +7,7 @@ int main()
 	while(!WindowShouldClose())
 	{
 		BeginDrawing();
-		ClearBackground(RAYWHITE);
+		ClearBackground( (Color){180, 45, 90} );
 		EndDrawing();
 	}
 	CloseWindow();

@@ -17,7 +17,7 @@
 
 
 
-#if defined(_WIN32) && !defined(__MINGW32__)
+#if defined(_WIN32)
 #	define PATH_SLASH '\\'
 #	define PATH_SLASH_CSTR "\\"
 #else
@@ -242,18 +242,18 @@ YEBDEF bool yeb_compile_object(const char *srcfile)
 
 	for(int i = 0; i < outname_len; i++)
 	{
-		if(4 >= outname_len) nob_return_defer(false);
-		char tmp = outname[4];
-		outname[4] = '\0';
-		if(strcmp("top"PATH_SLASH_CSTR, outname) == 0)
+		if(5 >= outname_len) nob_return_defer(false);
+		char tmp = outname[5];
+		outname[5] = '\0';
+		if(strcmp(PATH_SLASH_CSTR"top"PATH_SLASH_CSTR, outname) == 0)
 		{
-			strcpy(outname, "wrk"PATH_SLASH_CSTR);
-			outname[4] = tmp;
-			outname += 4;
-			outname_len -= 4;
+			strcpy(outname, PATH_SLASH_CSTR"wrk"PATH_SLASH_CSTR);
+			outname[5] = tmp;
+			outname += 5;
+			outname_len -= 5;
 			break;
 		}
-		outname[4] = tmp;
+		outname[5] = tmp;
 		outname++;
 		outname_len--;
 		i--;
@@ -313,7 +313,7 @@ YEBDEF bool yeb_compile_objects_recurse(const char *parent)
 			nob_return_defer(yeb_compile_objects_recurse(child_sb.items));
 			break;
 		case NOB_FILE_REGULAR:
-			if(child_sb.count >= 2 && strcmp(".c", child_sb.items + child_sb.count - 3) == 0)
+			if(child_sb.count >= 3 && strcmp(".c", child_sb.items + child_sb.count - 3) == 0)
 			{
 				nob_return_defer(yeb_compile_object(child_sb.items));
 			}
@@ -362,6 +362,12 @@ YEBDEF bool yeb_link_program(const char *name)
 		
 		if(strcmp(children.items[i], ".") == 0) continue;
 		if(strcmp(children.items[i], "..") == 0) continue;
+		
+#if defined(_MSC_VER) && !defined(__clang__)
+		if(child_len > 4 && strcmp(children.items[i] + child_len - 4, ".obj") != 0) continue;
+#else
+		if(child_len > 2 && strcmp(children.items[i] + child_len - 2, ".o") != 0) continue;
+#endif
 		
 		char *inputfile = nob_temp_alloc(wrkdir_len + child_len + 1);
 		strcpy(inputfile, wrkdir);

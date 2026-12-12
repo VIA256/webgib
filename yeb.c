@@ -7,9 +7,13 @@ int main(int argc, char **argv)
 	yeb_init(argv);
 	NOB_GO_REBUILD_URSELF_PLUS(argc, argv, "yeb.h");
 	
+#if defined(_MSC_VER) && !defined(__clang__)
 	yeb_incs_append("C:\\Users\\delouser\\Downloads\\raylib-6.2_win64_msvc16\\include");
-	
 	yeb_libs_append("C:\\Users\\delouser\\Downloads\\raylib-6.2_win64_msvc16\\lib");
+#else
+	yeb_incs_append("C:\\Users\\delouser\\Downloads\\raylib-6.2_win64_mingw-w64\\include");
+	yeb_libs_append("C:\\Users\\delouser\\Downloads\\raylib-6.2_win64_mingw-w64\\lib");
+#endif
 	
 	yeb_libnames_append("raylib");
 #ifdef _WIN32
